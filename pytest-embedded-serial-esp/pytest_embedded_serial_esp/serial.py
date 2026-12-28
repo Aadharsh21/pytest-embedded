@@ -1,6 +1,7 @@
 import contextlib
 import functools
 import logging
+import shlex
 import subprocess
 
 import esptool
@@ -45,6 +46,7 @@ class EspSerial(Serial):
         baud: int = Serial.DEFAULT_BAUDRATE,
         esptool_baud: int = ESPTOOL_DEFAULT_BAUDRATE,
         esp_flash_force: bool = False,
+        esptool_write_flash_args: str | None = None,
         skip_autoflash: bool = False,
         erase_all: bool = False,
         meta: Meta | None = None,
@@ -112,6 +114,7 @@ class EspSerial(Serial):
         self.erase_all = erase_all
         self.esptool_baud = esptool_baud
         self.esp_flash_force = esp_flash_force
+        self.esptool_write_flash_args = shlex.split(esptool_write_flash_args or '')
 
         super().__init__(
             msg_queue=msg_queue, port=self.esp._port, baud=baud, meta=meta, ports_to_occupy=ports_to_occupy, **kwargs

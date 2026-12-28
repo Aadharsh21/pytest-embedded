@@ -127,6 +127,7 @@ class ArduinoSerial(EspSerial):
                     *addr_file_pairs,
                     *flash_settings,
                     *diff_with,
+                    *self.esptool_write_flash_args,
                 ],
                 esp=self.esp,
             )

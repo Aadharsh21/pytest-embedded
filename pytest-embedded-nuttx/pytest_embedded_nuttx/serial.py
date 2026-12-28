@@ -125,6 +125,7 @@ class NuttxSerial(EspSerial):
                 'write-flash',
                 *flash_files,
                 *flash_settings,
+                *self.esptool_write_flash_args,
             ],
             esp=self.esp,
         )

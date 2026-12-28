@@ -231,6 +231,11 @@ def pytest_addoption(parser: pytest.Parser):
         action='store_true',
         help='force mode for esptool',
     )
+    esp_group.addoption(
+        '--esptool-write-flash-args',
+        help='extra arguments appended to the esptool write-flash command. '
+        'Use "=" when passing a single argument, e.g. --esptool-write-flash-args="--skip-flashed". (Default: None)',
+    )
     arduino_group = parser.getgroup('embedded-arduino')
     arduino_group.addoption(
         '--no-fast-flash',
@@ -917,6 +922,13 @@ def esp_flash_force(request: FixtureRequest) -> str | None:
 
 @pytest.fixture
 @multi_dut_argument
+def esptool_write_flash_args(request: FixtureRequest) -> str | None:
+    """Enable parametrization for the same cli option"""
+    return _request_param_or_config_option_or_default(request, 'esptool_write_flash_args', None)
+
+
+@pytest.fixture
+@multi_dut_argument
 def no_fast_flash(request: FixtureRequest) -> bool | None:
     """Enable parametrization for the same cli option"""
     return _request_param_or_config_option_or_default(request, 'no_fast_flash', None)
@@ -1243,6 +1255,7 @@ def parametrize_fixtures(
     erase_all,
     esptool_baud,
     esp_flash_force,
+    esptool_write_flash_args,
     no_fast_flash,
     part_tool,
     confirm_target_elf_sha256,

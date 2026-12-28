@@ -142,6 +142,7 @@ def _fixture_classes_and_options_fn(
     erase_all,
     esptool_baud,
     esp_flash_force,
+    esptool_write_flash_args,
     no_fast_flash,
     part_tool,
     confirm_target_elf_sha256,
@@ -261,6 +262,7 @@ def _fixture_classes_and_options_fn(
                     'baud': int(baud or EspSerial.DEFAULT_BAUDRATE),
                     'esptool_baud': int(os.getenv('ESPBAUD') or esptool_baud or EspSerial.ESPTOOL_DEFAULT_BAUDRATE),
                     'esp_flash_force': esp_flash_force,
+                    'esptool_write_flash_args': esptool_write_flash_args,
                     'flash_port': flash_port,
                     'skip_autoflash': skip_autoflash,
                     'erase_all': erase_all,
@@ -782,6 +784,7 @@ class DutFactory:
         erase_all: bool | None = None,
         esptool_baud: int | None = None,
         esp_flash_force: bool | None = False,
+        esptool_write_flash_args: str | None = None,
         no_fast_flash: bool | None = None,
         part_tool: str | None = None,
         confirm_target_elf_sha256: bool | None = None,
@@ -836,6 +839,7 @@ class DutFactory:
             erase_all: Erase all flag.
             esptool_baud: ESP tool baud rate.
             esp_flash_force: ESP flash force flag.
+            esptool_write_flash_args: Extra arguments for the esptool write-flash command.
             part_tool: Part tool configuration.
             confirm_target_elf_sha256: Confirm target ELF SHA256.
             erase_nvs: Erase NVS flag.
@@ -912,6 +916,7 @@ class DutFactory:
                 'erase_all': erase_all,
                 'esptool_baud': esptool_baud,
                 'esp_flash_force': esp_flash_force,
+                'esptool_write_flash_args': esptool_write_flash_args,
                 'no_fast_flash': no_fast_flash,
                 'part_tool': part_tool,
                 'confirm_target_elf_sha256': confirm_target_elf_sha256,

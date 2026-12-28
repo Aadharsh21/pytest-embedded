@@ -61,6 +61,26 @@ def test_esp_flash_force_flag(testdir):
     result.assert_outcomes(passed=1)
 
 
+@pytest.mark.copy_fixture('hello_world_esp32')
+def test_esptool_write_flash_args(testdir):
+    testdir.makepyfile("""
+        def test_skip_flashed(dut):
+            dut.serial.flash()
+            for _ in dut.app.flash_files:
+                dut.expect('already in flash, skipping write')
+    """)
+    result = testdir.runpytest(
+        '-s',
+        '--embedded-services',
+        'esp,idf',
+        '--app-path',
+        os.path.join(testdir.tmpdir, 'hello_world_esp32'),
+        '--esptool-write-flash-args=--skip-flashed',
+    )
+
+    result.assert_outcomes(passed=1)
+
+
 @pytest.mark.copy_fixture('hello_world_esp32', 'hello_world_esp32c3', 'unit_test_app_idf')
 def test_custom_idf_device_dut(testdir):
     p = os.path.join(testdir.tmpdir, 'hello_world_esp32')

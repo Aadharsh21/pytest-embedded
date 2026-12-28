@@ -199,7 +199,7 @@ class IdfSerial(EspSerial):
             else:
                 _args.extend(['--encrypt', *encrypt_files])
 
-        _args.extend([*app.flash_args['write_flash_args'], *self._force_flag(app)])
+        _args.extend([*app.flash_args['write_flash_args'], *self._force_flag(app), *self.esptool_write_flash_args])
 
         esptool.main(_args, esp=self.esp)
 

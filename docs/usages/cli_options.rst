@@ -220,6 +220,11 @@ Options in the ``embedded-esp`` group configure Espressif target detection, port
       -  ``False``
       -  Pass force mode to ``esptool`` during flashing.
 
+   -  -  ``--esptool-write-flash-args``
+      -  string
+      -  ``None``
+      -  Extra arguments appended to the ``esptool write-flash`` command. Use ``=`` when passing a single argument, for example ``--esptool-write-flash-args="--skip-flashed"``. With the ``arduino`` service, ``--skip-flashed`` also needs ``--no-fast-flash y``.
+
    -  -  ``--add-target-as-marker-with-amount``
       -  bool (y/n)
       -  ``False``

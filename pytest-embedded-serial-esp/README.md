@@ -27,6 +27,7 @@ pytest --embedded-services esp --app-path /path/to/app
 - `--skip-autoflash`: Skip automatically flashing the binary to target flash. Default: `False`.
 - `--erase-all`: Erase the entire flash chip before writing binaries. Default: `False`.
 - `--esp-flash-force`: Force flashing mode in `esptool`. Default: `False`.
+- `--esptool-write-flash-args`: Extra arguments appended to the `esptool write-flash` command, e.g. `--esptool-write-flash-args="--skip-flashed"`. Default: `None`.
 - `--add-target-as-marker-with-amount`: Attach target chip as a test marker. Default: `False`.
 
 #### Quick Example
