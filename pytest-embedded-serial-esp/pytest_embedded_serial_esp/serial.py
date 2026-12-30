@@ -46,11 +46,11 @@ class EspSerial(Serial):
         baud: int = Serial.DEFAULT_BAUDRATE,
         esptool_baud: int = ESPTOOL_DEFAULT_BAUDRATE,
         esp_flash_force: bool = False,
-        esptool_write_flash_args: str | None = None,
         skip_autoflash: bool = False,
         erase_all: bool = False,
         meta: Meta | None = None,
         ports_to_occupy: list[str] = (),
+        esptool_write_flash_args: str | None = None,
         **kwargs,
     ) -> None:
         self._meta = meta
