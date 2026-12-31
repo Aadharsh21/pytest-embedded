@@ -231,10 +231,10 @@ def test_unsupported_target_espemu():
 def test_supported_targets_come_from_binary():
     chips = EspEmu.supported_targets()
     assert 'esp32' in chips
-    assert 'esp32s2' not in chips
     assert EspEmu._require_supported_target('esp32') == 'esp32'
+    # Not a real chip, so a later esp-emu release cannot add it
     with pytest.raises(ValueError, match='does not support target'):
-        EspEmu._require_supported_target('esp32s2')
+        EspEmu._require_supported_target('not_a_chip')
 
 
 def test_flash_args_for_merge_arduino_settings_and_files():
